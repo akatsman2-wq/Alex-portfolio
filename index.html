@@ -6,6 +6,10 @@
 <title>Alexander Katsman · Quality Program Manager</title>
 <meta name="claude:search" content="A calm personal resume website for a quality program manager and engineer, split into short views reached from a tab bar. Visitors switch between a home view with a program lifecycle picture, target roles, experience, skills, education and contact. Clean white and slate design with a warm yellow highlight, like a portfolio or online CV.">
 <meta name="description" content="Alexander Katsman, Quality Program Manager & Engineer. Open to quality management, project management and product management roles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alexander Katsman · Quality Program Manager">
+<meta property="og:description" content="32 defects to zero, 80% faster tool issuing, CMM programming cut to minutes.">
+<meta property="og:url" content="https://alex-portfolio-ecru-five.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,8 +41,7 @@ nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--mut);pad
 nav a:hover{color:var(--ink)}
 nav a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--y)}
 /* views */
-.view{display:none;padding:56px 0 64px}
-.view.on{display:block}
+.view{padding:56px 0;scroll-margin-top:62px}
 .hd{margin-bottom:32px}
 .hd h2{font-size:clamp(30px,5vw,44px)}
 .hd p{color:var(--mut);font-size:17px;margin-top:10px}
@@ -66,6 +69,10 @@ nav a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--y)}
 .gates i{font-style:normal;font-size:12.5px;font-weight:700;border:1px solid #4a5a6a;border-radius:6px;padding:1px 7px}
 .home>.next{grid-column:1/-1;margin-top:0}
 @media(max-width:860px){.home{grid-template-columns:minmax(0,1fr);gap:40px}}
+.stats{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.stats li{border-left:4px solid var(--y);padding-left:14px}
+.stats b{display:block;font-size:28px;line-height:1.2}
+.stats span{color:var(--mut);font-size:14.5px}
 /* roles */
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{border:1px solid var(--line);border-radius:16px;padding:24px 22px}
@@ -125,7 +132,7 @@ nav a[data-v=home]{display:none}
  nav::-webkit-scrollbar{display:none}
  nav a{flex:none;padding:10px 11px;font-size:14px}
  nav a[data-v=home]{display:inline-block}
- .view{padding:30px 0 48px}
+ .view{padding:30px 0;scroll-margin-top:110px}
 }
 </style>
 </head>
@@ -140,13 +147,27 @@ nav a[data-v=home]{display:none}
  <div>
   <p class="role">Quality Program Manager &amp; Engineer</p>
   <h1>Alexander Katsman</h1>
-  <p class="lead">Leading quality in defense programs at Elbit Systems, from proposal to delivery.</p>
-  <div class="chips"><span class="chip">Quality management</span><span class="chip">Project management</span><span class="chip">Product management</span></div>
+  <p class="lead">I cut defects and wasted time in defense and medical manufacturing, from proposal to delivery.</p>
+  <ul class="stats">
+   <li><b>32 &rarr; 0</b><span>defects in six parts within a year · Elbit Systems</span></li>
+   <li><b>Minutes</b><span>to write a CMM program, down from up to a week · Elbit Systems</span></li>
+   <li><b>80%</b><span>less time issuing measuring tools · Alpha Bio Tech</span></li>
+  </ul>
   <div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="https://www.linkedin.com/in/alex-katsman-b84b98131" target="_blank" rel="noopener">LinkedIn</a></div>
  </div>
  <div class="life" aria-label="Program lifecycle">
   <h2>Proposal to delivery</h2>
   <ol class="track" id="track"></ol>
+ </div>
+</div></section>
+
+<section class="view" id="results"><div class="w">
+ <div class="hd"><h2>Key results</h2></div>
+ <div class="ed">
+  <div class="card"><h3>Supplier quality: 32 defects to zero</h3><p>Elbit Systems</p><p>Led supplier quality on defense programs. Within a year, defects in the six parts under my responsibility fell from 32 to zero.</p></div>
+  <div class="card"><h3>AI-written CMM programs</h3><p>Elbit Systems</p><p>Implemented an AI system that writes inspection programs from the model, with no CMM programmer. Programming fell from 4 hours (short programs) or a week to minutes.</p></div>
+  <div class="card"><h3>Automated tool cabinet</h3><p>Alpha Bio Tech</p><p>Implemented a system where typing a part number opens the lockers holding the required measuring tools. Issuing time fell by 80%.</p></div>
+  <div class="card"><h3>86% shorter CNC setup</h3><p>Alpha Bio Tech</p><p>Used software that finds the shortest path through a setup-time matrix.</p></div>
  </div>
 </div></section>
 
@@ -187,9 +208,8 @@ nav a[data-v=home]{display:none}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const views=[['home','Home'],['roles','Roles'],['experience','Experience'],['skills','Skills'],['education','Education'],['contact','Contact']];
+const views=[['home','Home'],['results','Results'],['roles','Roles'],['experience','Experience'],['skills','Skills'],['education','Education'],['contact','Contact']];
 document.getElementById('nav').innerHTML=views.map(([k,n])=>`<a href="#${k}" data-v="${k}">${n}</a>`).join('');
-views.forEach(([k],i)=>{const nx=views[i+1];if(!nx)return;const d=document.createElement('div');d.className='next';d.innerHTML=`<a href="#${nx[0]}">Next: ${nx[1]} &rarr;</a>`;document.querySelector(`#${k} > .w`).appendChild(d)});
 
 const stages=[['Proposal',[]],['Design and engineering',['PFMEA','ECO']],['Procurement',['SCAR','MRB']],['Production',['PRR','FAI','CAPA']],['Acceptance',['FAT','SAT']],['Delivery',['COC']]];
 document.getElementById('track').innerHTML=stages.map(([n,g])=>`<li><span class="dot" aria-hidden="true"></span><b>${esc(n)}</b><span class="gates">${g.map(x=>`<i>${esc(x)}</i>`).join('')}</span></li>`).join('');
@@ -226,12 +246,12 @@ const edu=[
 ];
 document.getElementById('edu').innerHTML=edu.map(([t,o,n])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(o)}</p>${n?`<p>${esc(n)}</p>`:''}</div>`).join('');
 
-const ids=views.map(v=>v[0]);
-const show=()=>{const h=location.hash.slice(1);const v=ids.includes(h)?h:'home';
- document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
- document.querySelectorAll('[data-v]').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- window.scrollTo(0,0)};
-addEventListener('hashchange',show);show();
+const links=[...document.querySelectorAll('[data-v]')];
+const spy=()=>{let v='home';document.querySelectorAll('.view').forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.4)v=x.id});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)v='contact';
+ links.forEach(l=>{const on=l.dataset.v===v;l.classList.toggle('on',on);on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')})};
+addEventListener('scroll',spy,{passive:true});spy();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent=t,1600)}));
 }
